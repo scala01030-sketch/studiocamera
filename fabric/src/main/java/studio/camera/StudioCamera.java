@@ -9,5 +9,6 @@ public final class StudioCamera implements ClientModInitializer {
             return;
         }
         studio.camera.client.CameraClient.register();
+        studio.pose.client.ClientEvents.register();
     }
 }

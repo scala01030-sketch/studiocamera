@@ -1,13 +1,30 @@
 {
   "schemaVersion": 1,
   "id": "studiocamera",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "name": "Studio Camera",
-  "description": "Detached photography camera. Automatically disabled when Pose Studio is installed.",
-  "authors": ["Studio Camera contributors"],
+  "description": "Studio Camera with the full Pose Studio actor and static pose editor for Minecraft 1.21.11.",
+  "authors": [
+    "Studio Camera contributors"
+  ],
   "license": "MIT",
-  "environment": "client",
-  "entrypoints": {"client": ["studio.camera.StudioCamera"]},
-  "mixins": ["studiocamera.mixins.json"],
-  "depends": {"fabricloader": ">=0.19.3", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*"}
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "studio.camera.StudioCamera"
+    ],
+    "main": [
+      "studio.pose.PoseStudio"
+    ]
+  },
+  "mixins": [
+    "studiocamera.mixins.json",
+    "posestudio.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }

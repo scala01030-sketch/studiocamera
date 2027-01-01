@@ -1,0 +1,24 @@
+package studio.pose.mixin;
+import com.mojang.blaze3d.vertex.*;
+import net.minecraft.client.model.geom.ModelPart;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import studio.pose.model.PoseController;
+import studio.pose.mesh.PlayerLimbMesh;
+@Mixin(value=ModelPart.class,priority=900)
+public abstract class ModelPartMixin {
+    private static final String RENDER="render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V";
+    @Inject(method=RENDER,at=@At("HEAD"))
+    private void pose$apply(CallbackInfo ci){PoseController.before((ModelPart)(Object)this);}
+    @Inject(method=RENDER,at=@At("RETURN"))
+    private void pose$restore(CallbackInfo ci){PoseController.after((ModelPart)(Object)this);}
+    @Inject(method="translateAndRotate",at=@At("HEAD"))
+    private void pose$attachmentPose(CallbackInfo ci){PoseController.before((ModelPart)(Object)this);}
+    @Inject(method="translateAndRotate",at=@At("RETURN"))
+    private void pose$attachmentRestore(PoseStack stack,CallbackInfo ci){PoseController.node((ModelPart)(Object)this,stack);PoseController.after((ModelPart)(Object)this);}
+    @Inject(method="compile",at=@At("HEAD"),cancellable=true)
+    private void pose$mesh(PoseStack.Pose p,VertexConsumer v,int light,int overlay,int color,CallbackInfo ci){if(PlayerLimbMesh.render((ModelPart)(Object)this,p,v,light,overlay,color))ci.cancel();}
+    @ModifyVariable(method="compile",at=@At("HEAD"),argsOnly=true,ordinal=0)
+    private VertexConsumer pose$inheritedLimb(VertexConsumer v){return studio.pose.mesh.SkinLayerMesh.wrapDescendant((ModelPart)(Object)this,v);}
+}

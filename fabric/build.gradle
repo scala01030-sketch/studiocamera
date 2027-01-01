@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' version '1.14.10'; id 'maven-publish' }
-version = '0.1.1'
+version = '0.2.0'
 group = 'studio.camera'
 base { archivesName = 'studiocamera-fabric-1.21.11' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -9,7 +9,7 @@ sourceSets.test.java.srcDir '../common/src/test/java'
 repositories { mavenCentral() }
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.11'
-    mappings 'net.fabricmc:yarn:1.21.11+build.3:v2'
+    mappings loom.officialMojangMappings()
     modImplementation 'net.fabricmc:fabric-loader:0.19.5'
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'

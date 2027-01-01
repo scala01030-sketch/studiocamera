@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "studio.pose.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerLevelMixin",
+    "MobMixin",
+    "ServerConnectionMixin",
+    "EquipmentRecoveryMixin"
+  ],
+  "client": [
+    "ModelPartAccess",
+    "ModelPartMixin",
+    "DispatcherMixin",
+    "ClientLevelMixin",
+    "PlayerHandMixin",
+    "ModelFeatureMixin",
+    "EmfAnimationMixin",
+    "EmfMeshMixin",
+    "SkinLayersMeshMixin",
+    "GenderLayerStudioMixin",
+    "GenderPhysicsStudioMixin",
+    "PhysicsStudioMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
