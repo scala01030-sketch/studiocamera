@@ -23,7 +23,7 @@ public final class ActorOrientation {
         try {
             entity.setYRot(0);entity.yRotO=0;entity.setXRot(0);entity.xRotO=0;
             if(living!=null)living.yBodyRot=living.yBodyRotO=living.yHeadRot=living.yHeadRotO=0;
-            return original.get();
+            return studio.pose.client.EquipmentPreview.during(entity, actor, original);
         } finally {
             entity.setYRot(yaw);entity.yRotO=yawOld;entity.setXRot(pitch);entity.xRotO=pitchOld;
             if(living!=null){living.yBodyRot=body;living.yBodyRotO=bodyOld;living.yHeadRot=head;living.yHeadRotO=headOld;}

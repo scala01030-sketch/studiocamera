@@ -13,6 +13,7 @@
     "ModelPartAccess",
     "ModelPartMixin",
     "DispatcherMixin",
+    "EquipmentPreviewMixin",
     "ClientLevelMixin",
     "PlayerHandMixin",
     "ModelFeatureMixin",

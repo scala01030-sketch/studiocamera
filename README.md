@@ -1,17 +1,22 @@
-# Studio Camera / 摄影机工作台
+# Pose Studio for Fabric / Studio Camera
 
-从 Pose Studio 提取的独立客户端摄影机模组。当前版本：**0.1.1**。
+## [v0.2.1 Beta](https://github.com/scala01030-sketch/studiocamera/releases/tag/v0.2.1) · studiocamera-fabric-1.21.11-0.2.1.jar
 
-| 安装包 | Minecraft | 加载器 | Java | 必需依赖 |
-| --- | --- | --- | --- | --- |
-| `studiocamera-forge-1.20.1-0.1.1.jar` | Java Edition 1.20.1 | Forge 47.4.10 或更新的 47.x | 17 | 无其他模组 |
-| `studiocamera-fabric-1.21.11-0.1.1.jar` | Java Edition 1.21.11 | Fabric Loader 0.19.5；也支持 0.19.3 | 21 | Fabric API，测试版本 0.141.6+1.21.11 |
+Fabric 1.21.11 · Java 21 · Fabric Loader 0.19.3+ · Fabric API for 1.21.11. This JAR includes the full pose editor. **F9** opens the standalone camera outside the editor. Both cameras share **Invert** settings.
 
-把与你的游戏版本对应的 **一份 JAR** 放入该实例的 `mods` 文件夹。模组只需安装在客户端，不注册服务器网络协议、实体或物品。
+本包包含完整姿势编辑器，需安装对应版本的 Fabric API。编辑器外按 **F9** 可单独使用摄影机，两者共用反转设置。
 
-**与 Pose Studio 同装的规则：检测到模组 ID `posestudio` 后，Studio Camera 自动停用。** 独立版不会注册快捷键、界面或摄像机控制 Mixin，由 Pose Studio 提供摄影机功能。启动器的模组列表可能仍显示这个 JAR 的元信息，这不代表独立摄像机已启用。
+Install matching versions on the client and server for posing. As the singleplayer owner or a level 2+ operator, press **F6**, select a frozen actor, then try **Equip → diamond_sword → Main hand**. Search vanilla and modded items for either hand or matching armor slots. Previews are local to this session, grant no items or effects and may be hidden by custom models. Use **Invert** to flip X or Y independently for free look, left-drag rotation and right-drag panning. All six switches default to off and save locally. **F7** switches to free camera, **F8** hides the editor, **F2** takes a screenshot and **F6** exits.
 
-## 操作
+联机摆姿势请两端安装相同版本。单人世界所有者或 2 级以上管理员按 **F6** 进入，选中已冻结角色，试试「装备 → 搜索 diamond_sword → 钻石剑 → 主手」。可搜索原版、模组物品，预览主副手和适配的盔甲。预览仅本次会话自己可见，不发放物品或效果，部分自定义模型可能不显示。「反转轴」可分别设置自由视角、左键旋转和右键平移的 X、Y 方向，六项默认关闭，自动保存到本机。**F7** 切换自由摄影，**F8** 隐藏编辑器，**F2** 截图，**F6** 退出。
+
+SHA-256  `d3cb29754d08c84a6ed889a3d4d10aec6206921c3e4cf91963353e79ce7364d0`
+
+## Studio Camera · Forge 1.20.1
+
+原有的 Forge 0.1.1 独立摄影机仅需客户端安装，检测到 Pose Studio 后自动停用。[Forge 完整编辑器](https://github.com/scala01030-sketch/posestudio-forge) 另行发布。
+
+## 独立摄影机操作
 
 | 操作 | 默认按键 / 方法 |
 | --- | --- |
@@ -47,18 +52,18 @@ E:\StudioCamera\tools\bootstrap.ps1
 E:\StudioCamera\build.ps1 all build
 ```
 
-`bootstrap.ps1` 从 Adoptium 下载 Windows x64 JDK 17 / 21，并核对官方 SHA-256。`build.ps1` 设置 E 盘中的 Java、Gradle 用户目录、临时目录及 Java 用户目录；请通过它启动构建。Forge 使用 Gradle 8.8 / ForgeGradle 6.0.54，Fabric 使用 Gradle 9.2.1 / Loom 1.14.10 / Yarn 1.21.11+build.3。若改变项目根目录，请同步修改两个 `gradle.properties` 中的绝对路径。
+`bootstrap.ps1` 从 Adoptium 下载 Windows x64 JDK 17 / 21，并核对官方 SHA-256。`build.ps1` 设置 E 盘中的 Java、Gradle 用户目录、临时目录及 Java 用户目录；请通过它启动构建。Forge 使用 Gradle 8.8 / ForgeGradle 6.0.54，Fabric 使用 Gradle 9.2.1 / Loom 1.14.10 / Mojang mappings。若改变项目根目录，请同步修改两个 `gradle.properties` 中的绝对路径。
 
-`common/` 包含摄影机变换、镜头限制和 10 次撤回；`forge/` 与 `fabric/` 分别包含对应版本的输入、渲染、生命周期、界面和 Pose Studio 优先级适配。两个安装包均不依赖 Pose Studio 的类。
+`common/` 包含摄影机变换、镜头限制和 10 次撤回；`forge/` 与 `fabric/` 分别包含对应版本的输入、渲染、生命周期、界面和 Pose Studio 优先级适配。Fabric 0.2.0 起包含姿势编辑器。
 
 两个正式安装包只包含模组代码与资源。发布源码包从公开 Git 提交生成，不包含测试世界、日志、截图或整合包文件。
 
 ## English
 
-Studio Camera is a standalone client-side photography camera extracted from Pose Studio. Choose the Forge 1.20.1 build (Java 17) or Fabric 1.21.11 build (Java 21, Fabric API). Fabric Loader 0.19.5 is the target; 0.19.3 is also supported.
+The Forge 0.1.1 camera remains client-only. For the full Forge editor use [Pose Studio for Forge](https://github.com/scala01030-sketch/posestudio-forge).
 
 F9 toggles the camera; F10 switches between panel and free flight; F12 hides all Studio Camera UI for screenshots. Esc returns to the panel without losing the camera. Fly with WASD, Space/Left Shift and Left Ctrl; mouse movement controls pitch/yaw, Q/E controls roll, wheel or brackets controls FOV. In the panel viewport, left drag looks, right drag pans, and middle drag zooms. Numeric position, yaw, pitch, roll, FOV and speed controls, four player-focused view presets and ten-step undo are included. The three function-key bindings can be remapped, and the hints follow the current bindings.
 
-When a mod with ID `posestudio` is installed, Studio Camera disables its key registrations and camera injections. This coexistence behavior has been checked on Forge with Pose Studio 0.1.9. The Fabric check used a local marker with that mod ID; it does not imply the existence of a released Fabric port of Pose Studio.
+The standalone Forge camera disables itself when Pose Studio is installed.
 
 The camera does not move the actual player via camera controls. The world keeps running, and the server's loaded chunks remain the visibility boundary. Current shaders, resource packs and world rendering are used. Installation packages contain no test worlds or third-party pack assets. MIT license; original Pose Studio attribution is retained.

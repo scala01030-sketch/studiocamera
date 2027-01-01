@@ -1,5 +1,7 @@
 package studio.camera.ui;
 
+import studio.pose.camera.MouseAxes;
+import static studio.pose.camera.MouseAxes.Axis.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -33,6 +35,8 @@ public final class CameraScreen extends Screen {
     public void refresh() {
         clearWidgets();values.clear();panel=Math.min(192,Math.max(160,width/3));
         compact=height<340;
+        addRenderableWidget(Button.builder(Component.translatable("posestudio.mouse.button"),
+            b -> minecraft.setScreen(new studio.pose.ui.MouseScreen(this))).bounds(6,4,94,20).build());
         int actionWidth=Math.min(62,Math.max(42,(width-112)/4));
         button("fly",104,4,actionWidth,s::fly);button("capture",106+actionWidth,4,actionWidth,s::toggleCapture);
         button("undo",108+actionWidth*2,4,actionWidth,()->{s.undo();message=Component.translatable("studiocamera.undo_count",s.camera.undoCount());});
@@ -59,7 +63,6 @@ public final class CameraScreen extends Screen {
     }
     @Override public void render(GuiGraphics g,int mx,int my,float partial) {
         g.fill(0,0,width,28,0xe51a202b);g.fill(width-panel,28,width,height-34,0xdb1a202b);g.fill(0,height-34,width,height,0xe51a202b);
-        g.drawString(font,title,6,10,0xffd5e6ff,false);
         g.drawString(font,Component.translatable("studiocamera.properties"),width-panel+6,34,0xffbdd5ef,false);
         for(int i=0;i<labels.length;i++)g.drawString(font,Component.translatable("studiocamera.property."+labels[i]),width-panel+6,(compact?48:54)+i*(compact?16:21),0xffeeeeee,false);
         if(height>334)g.drawString(font,message,width-panel+6,296,0xffffd878,false);
@@ -87,7 +90,9 @@ public final class CameraScreen extends Screen {
         double x=click.x(),y=click.y();int button=click.button();
         if(drag==button){
             if(!dragging){s.camera.beginGesture();dragging=true;}
-            if(button==0)s.camera.look(dx,dy);else if(button==1)s.camera.pan(dx,dy);else s.camera.zoom(-dy*.25);
+            if(button==0)s.camera.look(MouseAxes.INSTANCE.apply(ROTATE_X,dx),MouseAxes.INSTANCE.apply(ROTATE_Y,dy));
+            else if(button==1)s.camera.pan(MouseAxes.INSTANCE.apply(PAN_X,dx),MouseAxes.INSTANCE.apply(PAN_Y,dy));
+            else s.camera.zoom(-dy*.25);
             return true;
         }
         return super.mouseDragged(click,dx,dy);

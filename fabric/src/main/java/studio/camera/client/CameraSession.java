@@ -1,5 +1,7 @@
 package studio.camera.client;
 
+import studio.pose.camera.MouseAxes;
+import static studio.pose.camera.MouseAxes.Axis.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -21,6 +23,7 @@ public final class CameraSession {
     public boolean enter() {
         var mc=Minecraft.getInstance();
         if(active || mc.level==null || mc.player==null || !mc.player.isAlive()) return false;
+        MouseAxes.INSTANCE.load(mc.gameDirectory.toPath());
         var view=mc.gameRenderer.getMainCamera(); var pos=view.position();
         camera.begin(pos.x,pos.y,pos.z,view.yRot(),view.xRot(),mc.options.fov().get());
         previousHud=mc.options.hideGui; previousPerspective=mc.options.getCameraType(); world=mc.level;
@@ -66,7 +69,7 @@ public final class CameraSession {
         if(!moving && !looking) camera.endGesture(); looking=false;
     }
     private static int down(long w,int k) { return GLFW.glfwGetKey(w,k)==GLFW.GLFW_PRESS?1:0; }
-    public void look(double dx,double dy) {camera.beginGesture();looking=true;camera.look(dx,dy);}
+    public void look(double dx,double dy) {camera.beginGesture();looking=true;camera.look(MouseAxes.INSTANCE.apply(FLY_X,dx),MouseAxes.INSTANCE.apply(FLY_Y,dy));}
     public void scroll(double steps) {endGesture();camera.beginGesture();camera.zoom(steps);camera.endGesture();}
     public void endGesture() {camera.endGesture();moving=looking=false;}
     public void undo() {endGesture();camera.undo();if(Minecraft.getInstance().screen instanceof CameraScreen screen) screen.refresh();}
